@@ -61,9 +61,11 @@ def sha(b):
 
 
 def version_key(v):
-    """1.0.0-beta.51 < 1.0.0; 2.3.0-r36max as 2.3.0; anything else after them, by its text."""
+    """1.0.0-beta.51 < 1.0.0; 2.3.0-r36max as 2.3.0; anything else after them, by its text.
+    A Stump from 1.0.0.b.96 names its releases 1.0.0.b.96: read as 1.0.0-beta.96."""
     v = (v or "").strip().lstrip("v")
     v = re.sub(r"-r36max$", "", v)
+    v = re.sub(r"^(\d+\.\d+\.\d+)\.b\.(\d+)$", r"\1-beta.\2", v)
     main, _, pre = v.partition("-")
     try:
         nums = tuple(int(x) for x in main.split("."))
