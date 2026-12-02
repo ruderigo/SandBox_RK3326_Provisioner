@@ -10,6 +10,14 @@ here), so the version at the top right of the screen says what's installed:
 changes the app without changing VERSION. The S3 firmware does the same with
 its own version (`s3_usb_wifi/CMakeLists.txt`, shown on its row).
 
+## v0.3.0-beta.26
+
+- **The Stump's new release names.** From 1.0.0.b.96 a Stump's releases
+  read `1.0.0.b.96` (they were `1.0.0-beta.95`). The shelf couldn't number
+  that shape and put such a release below every older one, so *Make a
+  Stump* would never have offered it. Now it reads `1.0.0.b.N` as
+  `1.0.0-beta.N`. Comes after beta.25 (pull request #20).
+
 ## v0.3.0-beta.24
 
 - **A CH340 read without a gap** (a Freenove WROVER, on the systems with no
