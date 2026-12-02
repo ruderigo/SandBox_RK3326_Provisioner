@@ -80,6 +80,11 @@ class Shelf(unittest.TestCase):
         self.assertLess(k("v2.2.0-r36max"), k("2.3.0-r36max"))
         self.assertLess(k("0.3.0-beta.7"), k("0.3.0-beta.10"))
         self.assertLess(k("0.8.1"), k("0.10.0"))
+        # The Stump's release names from 1.0.0.b.96 (Dec 2026): after the 1.0.0-beta.N ones
+        self.assertLess(k("1.0.0-beta.95"), k("1.0.0.b.96"))
+        self.assertLess(k("1.0.0.b.96"), k("v1.0.0.b.97"))
+        self.assertLess(k("1.0.0.b.97"), k("1.0.0"))
+        self.assertEqual(k("1.0.0.b.96")[:3], k("1.0.0-beta.96")[:3])
 
     def test_online_newest_with_its_file(self):
         z = prov_tgz("0.3.0-beta.9")
